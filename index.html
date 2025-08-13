@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Font Style Generator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Dancing+Script:wght@400;700&family=Fjalla+One&family=Gloria+Hallelujah&family=Indie+Flower&family=Lobster&family=Montserrat:wght@300;400;700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;700&family=Press+Start+2P&family=Roboto:ital,wght@0,300;0,700;1,400&family=Rubik+Doodle+Shadow&family=Satisfy&family=Shadows+Into+Light&family=Space+Mono:wght@400;700&family=Teko:wght@300;700&family=Zen+Dots&display=swap" rel="stylesheet">
+    <style>
+        .font-card {
+            transition: all 0.3s ease;
+            border: 1px solid #e2e8f0;
+        }
+        .font-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .hidden {
+            display: none;
+        }
+        #result-container {
+            min-height: 400px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="container mx-auto px-4 py-12 max-w-6xl">
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-indigo-700 mb-4 font-mono">Font Style Generator</h1>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Enter your name and explore different font styles, colors, and effects to create unique typography designs.</p>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md p-6 mb-8">
+            <div class="mb-6">
+                <label for="nameInput" class="block text-lg font-medium text-gray-700 mb-2">Enter your name</label>
+                <input type="text" id="nameInput" placeholder="Type your name here..." class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 text-lg">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Font Family</label>
+                    <select id="fontFamilySelect" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                        <option value="'Arial', sans-serif">Arial</option>
+                        <option value="'Times New Roman', serif">Times New Roman</option>
+                        <option value="'Courier New', monospace">Courier New</option>
+                        <option value="'Georgia', serif">Georgia</option>
+                        <option value="'Poppins', sans-serif">Poppins</option>
+                        <option value="'Roboto', sans-serif">Roboto</option>
+                        <option value="'Montserrat', sans-serif">Montserrat</option>
+                        <option value="'Playfair Display', serif">Playfair Display</option>
+                        <option value="'Dancing Script', cursive">Dancing Script</option>
+                        <option value="'Pacifico', cursive">Pacifico</option>
+                        <option value="'Lobster', cursive">Lobster</option>
+                        <option value="'Permanent Marker', cursive">Permanent Marker</option>
+                        <option value="'Shadows Into Light', cursive">Shadows Into Light</option>
+                        <option value="'Indie Flower', cursive">Indie Flower</option>
+                        <option value="'Gloria Hallelujah', cursive">Gloria Hallelujah</option>
+                        <option value="'Press Start 2P', cursive">Press Start 2P</option>
+                        <option value="'Space Mono', monospace">Space Mono</option>
+                        <option value="'Rubik Doodle Shadow', system-ui">Rubik Doodle Shadow</option>
+                        <option value="'Zen Dots', cursive">Zen Dots</option>
+                        <option value="'Allura', cursive">Allura (Elegant Script)</option>
+<option value="'Amatic SC', cursive">Amatic SC (Tall Handwriting)</option>
+<option value="'Anton', sans-serif">Anton (Impact Bold)</option>
+<option value="'Cabin Sketch', cursive">Cabin Sketch (Pencil Sketch)</option>
+<option value="'Cinzel', serif">Cinzel (Roman Classic)</option>
+<option value="'Cookie', cursive">Cookie (Sweet Script)</option>
+<option value="'Great Vibes', cursive">Great Vibes (Luxury Script)</option>
+<option value="'Lilita One', cursive">Lilita One (Rounded Bold)</option>
+<option value="'Luckiest Guy', cursive">Luckiest Guy (Playful Comic)</option>
+<option value="'Sigmar', cursive">Sigmar (Thick Bold)</option>
+<option value="'Yellowtail', cursive">Yellowtail (Retro Script)</option>
+
+                    </select>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Font Size (px)</label>
+                    <input id="fontSizeInput" type="range" min="12" max="120" value="48" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                    <div class="flex justify-between text-xs text-gray-500">
+                        <span>12px</span>
+                        <span>120px</span>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Text Color</label>
+                    <input id="colorInput" type="color" value="#4f46e5" class="w-full h-10 cursor-pointer">
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="boldCheckbox" class="rounded text-indigo-600">
+                        <span class="text-sm font-medium text-gray-700">Bold</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="italicCheckbox" class="rounded text-indigo-600">
+                        <span class="text-sm font-medium text-gray-700">Italic</span>
+                    </label>
+                </div>
+                <div>
+                    <label class="flex items-center space-x-2">
+                        <input type="checkbox" id="underlineCheckbox" class="rounded text-indigo-600">
+                        <span class="text-sm font-medium text-gray-700">Underline</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Text Shadow (X, Y, Blur)</label>
+                    <div class="flex space-x-2">
+                        <input id="shadowX" type="number" value="0" placeholder="X" class="w-1/3 px-2 py-1 border border-gray-300 rounded">
+                        <input id="shadowY" type="number" value="0" placeholder="Y" class="w-1/3 px-2 py-1 border border-gray-300 rounded">
+                        <input id="shadowBlur" type="number" value="0" placeholder="Blur" class="w-1/3 px-2 py-1 border border-gray-300 rounded">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Shadow Color</label>
+                    <input id="shadowColorInput" type="color" value="#000000" class="w-full h-10 cursor-pointer">
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <div id="result-container" class="p-8 flex items-center justify-center min-h-96 transition-all duration-300">
+                <p id="nameDisplay" class="text-center transition-all duration-300 text-5xl font-medium" style="font-family: 'Arial', sans-serif; color: #4f46e5; font-size: 48px;">
+                    Your name will appear here
+                </p>
+            </div>
+            <div class="bg-gray-50 px-6 py-4 border-t border-gray-200">
+                <p class="text-sm text-gray-500 text-center">
+                    Customize the text appearance using the controls above. Generated CSS will appear below.
+                </p>
+            </div>
+        </div>
+
+        <div id="cssOutputContainer" class="mt-6 bg-gray-800 rounded-lg overflow-hidden hidden">
+            <div class="px-4 py-3 bg-gray-900 flex justify-between items-center">
+                <h3 class="text-white font-mono text-sm">Generated CSS</h3>
+                <button id="copyCssBtn" class="text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1 rounded text-sm">
+                    Copy CSS
+                </button>
+            </div>
+            <pre id="cssOutput" class="p-4 text-gray-200 font-mono text-sm overflow-x-auto bg-gray-800" style="white-space: pre-wrap;">
+            </pre>
+        </div>
+
+        <div class="mt-12">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6 text-center">Popular Font Style Combinations</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(1)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Playfair Display', serif; color: #1a365d;">Elegant Serif</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Playfair Display', serif;">Perfect for formal names and titles</p>
+                    <p class="text-xl" style="font-family: 'Playfair Display', serif; color: #1a365d; font-style: italic;">John Smith</p>
+                </div>
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(2)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Dancing Script', cursive; color: #9f7aea;">Playful Script</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Dancing Script', cursive;">Great for creative signatures</p>
+                    <p class="text-xl" style="font-family: 'Dancing Script', cursive; color: #9f7aea;">Emily Johnson</p>
+                </div>
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(3)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Space Mono', monospace; color: #1a5c1a;">Tech Minimal</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Space Mono', monospace;">Clean and modern look</p>
+                    <p class="text-xl" style="font-family: 'Space Mono', monospace; color: #1a5c1a;">Sarah Davis</p>
+                </div>
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(4)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Press Start 2P', cursive; color: #e53e3e;">Retro Gaming</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Press Start 2P', cursive;">Brings 8-bit nostalgia</p>
+                    <p class="text-xl" style="font-family: 'Press Start 2P', cursive; color: #e53e3e;">Mike Wilson</p>
+                </div>
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(5)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Permanent Marker', cursive; color: #d69e2e;">Handwritten Marker</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Permanent Marker', cursive;">Casual and fun effect</p>
+                    <p class="text-xl" style="font-family: 'Permanent Marker', cursive; color: #d69e2e;">Lisa Chen</p>
+                </div>
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(6)">
+                    <h3 class="text-xl font-bold mb-2" style="font-family: 'Bebas Neue', sans-serif; color: #000000; letter-spacing: 2px;">Bold Headline</h3>
+                    <p class="text-gray-600 mb-3" style="font-family: 'Bebas Neue', sans-serif;">Strong impact style</p>
+                    <p class="text-xl" style="font-family: 'Bebas Neue', sans-serif; color: #000000; letter-spacing: 2px;">David Miller</p>
+                </div>
+
+                <div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(7)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Pacifico', cursive; color: #ff5722;">Sunset Script</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Pacifico', cursive;">Warm, casual handwriting</p>
+    <p class="text-xl" style="font-family: 'Pacifico', cursive; color: #ff5722;">Sophia Brown</p>
+</div>
+
+<div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(8)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Teko', sans-serif; color: #00bcd4;">Modern Block</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Teko', sans-serif;">Bold and clean</p>
+    <p class="text-xl" style="font-family: 'Teko', sans-serif; color: #00bcd4;">Alex Carter</p>
+</div>
+
+<div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(9)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Satisfy', cursive; color: #ff1493;">Romantic Touch</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Satisfy', cursive;">Elegant and smooth curves</p>
+    <p class="text-xl" style="font-family: 'Satisfy', cursive; color: #ff1493;">Olivia Grace</p>
+</div>
+
+<div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(10)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Rubik Doodle Shadow', system-ui; color: #8bc34a;">Playful Doodle</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Rubik Doodle Shadow', system-ui;">Fun and quirky outline style</p>
+    <p class="text-xl" style="font-family: 'Rubik Doodle Shadow', system-ui; color: #8bc34a;">Ethan Parker</p>
+</div>
+
+<div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(11)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Fjalla One', sans-serif; color: #3f51b5;">Strong Statement</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Fjalla One', sans-serif;">Perfect for bold headers</p>
+    <p class="text-xl" style="font-family: 'Fjalla One', sans-serif; color: #3f51b5;">Daniel White</p>
+</div>
+
+<div class="font-card bg-white p-6 rounded-xl shadow-sm cursor-pointer" onclick="applyPreset(12)">
+    <h3 class="text-xl font-bold mb-2" style="font-family: 'Georgia', serif; color: #795548;">Classic Serif</h3>
+    <p class="text-gray-600 mb-3" style="font-family: 'Georgia', serif;">Timeless and traditional</p>
+    <p class="text-xl" style="font-family: 'Georgia', serif; color: #795548;">Margaret Lee</p>
+</div>
+
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <h2 class="text-3xl font-bold text-indigo-700 mb-6">Save Your Creation</h2>
+            <button id="saveBtn" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg text-lg transition-colors duration-300 inline-flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd" d="M4 5a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2V7a2 2 0 00-2-2h-1.586a1 1 0 01-.707-.293l-1.121-1.121A2 2 0 0011.172 3H8.828a2 2 0 00-1.414.586L6.293 4.707A1 1 0 015.586 5H4zm6 9a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd" />
+                </svg>
+                Download as Image
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // DOM elements
+        const nameInput = document.getElementById('nameInput');
+        const nameDisplay = document.getElementById('nameDisplay');
+        const fontFamilySelect = document.getElementById('fontFamilySelect');
+        const fontSizeInput = document.getElementById('fontSizeInput');
+        const colorInput = document.getElementById('colorInput');
+        const boldCheckbox = document.getElementById('boldCheckbox');
+        const italicCheckbox = document.getElementById('italicCheckbox');
+        const underlineCheckbox = document.getElementById('underlineCheckbox');
+        const shadowX = document.getElementById('shadowX');
+        const shadowY = document.getElementById('shadowY');
+        const shadowBlur = document.getElementById('shadowBlur');
+        const shadowColorInput = document.getElementById('shadowColorInput');
+        const cssOutput = document.getElementById('cssOutput');
+        const cssOutputContainer = document.getElementById('cssOutputContainer');
+        const copyCssBtn = document.getElementById('copyCssBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const resultContainer = document.getElementById('result-container');
+
+        // Update display when inputs change
+        function updateDisplay() {
+            const name = nameInput.value || 'Your name will appear here';
+            const fontFamily = fontFamilySelect.value;
+            const fontSize = fontSizeInput.value + 'px';
+            const color = colorInput.value;
+            
+            const isBold = boldCheckbox.checked;
+            const isItalic = italicCheckbox.checked;
+            const isUnderline = underlineCheckbox.checked;
+            
+            const textShadow = `${shadowX.value}px ${shadowY.value}px ${shadowBlur.value}px ${shadowColorInput.value}`;
+            
+            nameDisplay.textContent = name;
+            nameDisplay.style.fontFamily = fontFamily;
+            nameDisplay.style.fontSize = fontSize;
+            nameDisplay.style.color = color;
+            nameDisplay.style.fontWeight = isBold ? 'bold' : 'normal';
+            nameDisplay.style.fontStyle = isItalic ? 'italic' : 'normal';
+            nameDisplay.style.textDecoration = isUnderline ? 'underline' : 'none';
+            nameDisplay.style.textShadow = textShadow;
+            
+            generateCss();
+        }
+
+        // Generate CSS code
+        function generateCss() {
+            const css = `font-family: ${nameDisplay.style.fontFamily};\n` +
+                       `font-size: ${nameDisplay.style.fontSize};\n` +
+                       `color: ${nameDisplay.style.color};\n` +
+                       `font-weight: ${nameDisplay.style.fontWeight};\n` +
+                       `font-style: ${nameDisplay.style.fontStyle};\n` +
+                       `text-decoration: ${nameDisplay.style.textDecoration};\n` +
+                       `text-shadow: ${nameDisplay.style.textShadow};\n`;
+            
+            cssOutput.textContent = css;
+            cssOutputContainer.classList.remove('hidden');
+        }
+
+        // Copy CSS to clipboard
+        copyCssBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(cssOutput.textContent)
+                .then(() => {
+                    copyCssBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        copyCssBtn.textContent = 'Copy CSS';
+                    }, 2000);
+                })
+                .catch(err => {
+                    console.error('Failed to copy CSS: ', err);
+                });
+        });
+
+        // Save as image
+        saveBtn.addEventListener('click', () => {
+            html2canvas(resultContainer).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'font-style-' + (nameInput.value || 'design') + '.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        });
+
+        // Apply preset styles
+        function applyPreset(presetNumber) {
+            switch(presetNumber) {
+                case 1: // Elegant Serif
+                    fontFamilySelect.value = "'Playfair Display', serif";
+                    colorInput.value = "#1a365d";
+                    fontSizeInput.value = "52";
+                    boldCheckbox.checked = false;
+                    italicCheckbox.checked = true;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "0";
+                    shadowY.value = "0";
+                    shadowBlur.value = "0";
+                    shadowColorInput.value = "#000000";
+                    break;
+                case 2: // Playful Script
+                    fontFamilySelect.value = "'Dancing Script', cursive";
+                    colorInput.value = "#9f7aea";
+                    fontSizeInput.value = "56";
+                    boldCheckbox.checked = false;
+                    italicCheckbox.checked = false;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "2";
+                    shadowY.value = "2";
+                    shadowBlur.value = "4";
+                    shadowColorInput.value = "#d6bcfa";
+                    break;
+                case 3: // Tech Minimal
+                    fontFamilySelect.value = "'Space Mono', monospace";
+                    colorInput.value = "#1a5c1a";
+                    fontSizeInput.value = "42";
+                    boldCheckbox.checked = false;
+                    italicCheckbox.checked = false;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "0";
+                    shadowY.value = "0";
+                    shadowBlur.value = "0";
+                    shadowColorInput.value = "#000000";
+                    break;
+                case 4: // Retro Gaming
+                    fontFamilySelect.value = "'Press Start 2P', cursive";
+                    colorInput.value = "#e53e3e";
+                    fontSizeInput.value = "36";
+                    boldCheckbox.checked = false;
+                    italicCheckbox.checked = false;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "2";
+                    shadowY.value = "2";
+                    shadowBlur.value = "0";
+                    shadowColorInput.value = "#000000";
+                    break;
+                case 5: // Handwritten Marker
+                    fontFamilySelect.value = "'Permanent Marker', cursive";
+                    colorInput.value = "#d69e2e";
+                    fontSizeInput.value = "48";
+                    boldCheckbox.checked = false;
+                    italicCheckbox.checked = false;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "1";
+                    shadowY.value = "1";
+                    shadowBlur.value = "2";
+                    shadowColorInput.value = "#000000";
+                    break;
+                case 6: // Bold Headline
+                    fontFamilySelect.value = "'Bebas Neue', sans-serif";
+                    colorInput.value = "#000000";
+                    fontSizeInput.value = "64";
+                    boldCheckbox.checked = true;
+                    italicCheckbox.checked = false;
+                    underlineCheckbox.checked = false;
+                    shadowX.value = "4";
+                    shadowY.value = "4";
+                    shadowBlur.value = "8";
+                    shadowColorInput.value = "#718096";
+                    break;
+                    case 7: // Sunset Script
+    fontFamilySelect.value = "'Pacifico', cursive";
+    colorInput.value = "#ff5722";
+    fontSizeInput.value = "54";
+    boldCheckbox.checked = false;
+    italicCheckbox.checked = false;
+    underlineCheckbox.checked = false;
+    shadowX.value = "3";
+    shadowY.value = "3";
+    shadowBlur.value = "5";
+    shadowColorInput.value = "#ffc107";
+    break;
+
+case 8: // Modern Block
+    fontFamilySelect.value = "'Teko', sans-serif";
+    colorInput.value = "#00bcd4";
+    fontSizeInput.value = "60";
+    boldCheckbox.checked = true;
+    italicCheckbox.checked = false;
+    underlineCheckbox.checked = false;
+    shadowX.value = "2";
+    shadowY.value = "2";
+    shadowBlur.value = "6";
+    shadowColorInput.value = "#004d40";
+    break;
+
+case 9: // Romantic Touch
+    fontFamilySelect.value = "'Satisfy', cursive";
+    colorInput.value = "#ff1493";
+    fontSizeInput.value = "50";
+    boldCheckbox.checked = false;
+    italicCheckbox.checked = true;
+    underlineCheckbox.checked = false;
+    shadowX.value = "1";
+    shadowY.value = "2";
+    shadowBlur.value = "4";
+    shadowColorInput.value = "#ff69b4";
+    break;
+
+case 10: // Playful Doodle
+    fontFamilySelect.value = "'Rubik Doodle Shadow', system-ui";
+    colorInput.value = "#8bc34a";
+    fontSizeInput.value = "48";
+    boldCheckbox.checked = false;
+    italicCheckbox.checked = false;
+    underlineCheckbox.checked = false;
+    shadowX.value = "0";
+    shadowY.value = "0";
+    shadowBlur.value = "0";
+    shadowColorInput.value = "#000000";
+    break;
+
+case 11: // Strong Statement
+    fontFamilySelect.value = "'Fjalla One', sans-serif";
+    colorInput.value = "#3f51b5";
+    fontSizeInput.value = "58";
+    boldCheckbox.checked = true;
+    italicCheckbox.checked = false;
+    underlineCheckbox.checked = false;
+    shadowX.value = "3";
+    shadowY.value = "3";
+    shadowBlur.value = "6";
+    shadowColorInput.value = "#1a237e";
+    break;
+
+case 12: // Classic Serif
+    fontFamilySelect.value = "'Georgia', serif";
+    colorInput.value = "#795548";
+    fontSizeInput.value = "46";
+    boldCheckbox.checked = false;
+    italicCheckbox.checked = false;
+    underlineCheckbox.checked = true;
+    shadowX.value = "1";
+    shadowY.value = "1";
+    shadowBlur.value = "2";
+    shadowColorInput.value = "#3e2723";
+    break;
+
+            }
+            updateDisplay();
+        }
+
+        // Event listeners for all inputs
+        nameInput.addEventListener('input', updateDisplay);
+        fontFamilySelect.addEventListener('change', updateDisplay);
+        fontSizeInput.addEventListener('input', updateDisplay);
+        colorInput.addEventListener('input', updateDisplay);
+        boldCheckbox.addEventListener('change', updateDisplay);
+        italicCheckbox.addEventListener('change', updateDisplay);
+        underlineCheckbox.addEventListener('change', updateDisplay);
+        shadowX.addEventListener('input', updateDisplay);
+        shadowY.addEventListener('input', updateDisplay);
+        shadowBlur.addEventListener('input', updateDisplay);
+        shadowColorInput.addEventListener('input', updateDisplay);
+
+        // Load html2canvas for saving as image
+        const script = document.createElement('script');
+        script.src = 'https://html2canvas.hertzen.com/dist/html2canvas.min.js';
+        document.head.appendChild(script);
+
+        // Initialize
+        updateDisplay();
+    </script>
+</body>
+</html>
